@@ -60,6 +60,13 @@ class NotificationRepository {
             [values]
         );
     }
+
+    async createNotification(userId: number, message: string, type: string = 'system', referenceId: number | null = null) {
+        await pool.query(
+            'INSERT INTO notifications (user_id, message, is_read, created_at, reference_id, type) VALUES (?, ?, 0, NOW(), ?, ?)',
+            [userId, message, referenceId, type]
+        );
+    }
 }
 
 export default new NotificationRepository();

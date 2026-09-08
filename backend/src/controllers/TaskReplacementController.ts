@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import taskReplacementRepository from '../repository/TaskReplacementRepository';
 import userRepository from '../repository/userRepository';
+import notificationRepository from '../repository/notificationRepository';
 
 // Create a new replacement request
 export const createReplacementRequest = async (req: Request, res: Response) => {
@@ -178,8 +179,21 @@ export const approveRequest = async (req: Request, res: Response) => {
             await taskReplacementRepository.updateWorkSchedule(request.shift_id, request.replacement_user_id);
         }
 
-        // 4. Notify users (Mocking notif logic or using notificationController if available)
-        // Ignoring for now to keep scope tight, or basic console log.
+        // 4. Notify users
+        if (request) {
+            await notificationRepository.createNotification(
+                request.original_user_id,
+                `คำขอสลับงาน/กะของคุณได้รับการอนุมัติแล้ว (Your swap request has been approved.)`,
+                'system',
+                request.id
+            );
+            await notificationRepository.createNotification(
+                request.replacement_user_id,
+                `คุณได้รับมอบหมายงาน/กะใหม่จากการสลับที่ได้รับการอนุมัติ (You have been assigned a new task/shift from an approved swap.)`,
+                'system',
+                request.id
+            );
+        }
         
         res.json({ message: "Request approved and schedule updated" });
     } catch (error: any) {
@@ -195,7 +209,20 @@ export const rejectRequest = async (req: Request, res: Response) => {
         const approverId = (req as any).user.id;
         const { reason } = req.body;
 
+        const request = await taskReplacementRepository.findById(parseInt(id));
+        if (!request || request.status !== 'Pending') {
+            return res.status(404).json({ message: "Request not found or not pending" });
+        }
+
         await taskReplacementRepository.updateStatus(parseInt(id), 'Rejected', approverId, reason);
+
+        // Notify user
+        await notificationRepository.createNotification(
+            request.original_user_id,
+            `คำขอสลับงาน/กะของคุณถูกปฏิเสธ (Your swap request has been rejected.)${reason ? ` เหตุผล (Reason): ${reason}` : ''}`,
+            'system',
+            request.id
+        );
 
         res.json({ message: "Request rejected" });
     } catch (error: any) {
