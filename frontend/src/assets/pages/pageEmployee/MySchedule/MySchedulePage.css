@@ -401,6 +401,138 @@
   line-height: 1.5;
 }
 
+/* --- Shift Swap Form --- */
+.ec-swap-container {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.ec-swap-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px dashed rgba(99, 102, 241, 0.4);
+  color: #818cf8;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.ec-swap-toggle-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.6);
+}
+
+.ec-form-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 1rem 0;
+}
+
+.ec-swap-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ec-swap-form-title {
+  font-size: 1rem;
+  color: white;
+  margin: 0 0 0.5rem 0;
+}
+
+.ec-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ec-input-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ec-select, .ec-textarea {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: white;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.ec-select:focus, .ec-textarea:focus {
+  border-color: #818cf8;
+}
+
+.ec-select option {
+  background: #1e1e2e;
+  color: white;
+}
+
+.ec-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.ec-swap-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.ec-cancel-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ec-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.ec-submit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #4f46e5;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.ec-submit-btn:hover {
+  background: #4338ca;
+}
+
+.ec-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* ========================================= */
 /* MOBILE RESPONSIVE TWEAKS                  */
 /* ========================================= */
