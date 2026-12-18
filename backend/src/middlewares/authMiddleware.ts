@@ -22,29 +22,42 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
   if (!token) return res.status(401).json({ message: "Unauthorized" });
 
+  let payload: AuthUser;
   try {
-    const payload = jwt.verify(
-      token, 
-      process.env.JWT_SECRET || 'fallback-secret-key-change-me'
+    payload = jwt.verify(
+      token,
+      process.env.JWT_SECRET || "fallback-secret-key-change-me",
     ) as AuthUser;
     req.user = payload;
+  } catch {
+    return res.status(401).json({ message: "Invalid token" });
+  }
 
+  try {
     // Check if the current token matches the stored token in DB to prevent concurrent logins
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT token FROM user_sessions WHERE user_id = ?`,
-      [payload.id]
+      [payload.id],
     );
 
     if (rows.length > 0 && rows[0].token && rows[0].token !== token) {
-      return res.status(401).json({ 
+      return res.status(401).json({
         message: "Session expired (logged in from another device)",
-        code: "LOGGED_IN_ELSEWHERE" 
+        code: "LOGGED_IN_ELSEWHERE",
       });
     }
 
     next();
-  } catch {
-    return res.status(401).json({ message: "Invalid token" });
+  } catch (err: any) {
+    console.error("[AUTH] requireAuth DB check error:", {
+      userId: payload.id,
+      code: err?.code,
+      errno: err?.errno,
+      sqlState: err?.sqlState,
+      sqlMessage: err?.sqlMessage,
+      message: err?.message,
+    });
+    return res.status(500).json({ message: "Database error during auth check" });
   }
 };
 

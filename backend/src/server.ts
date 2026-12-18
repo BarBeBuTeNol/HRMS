@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { RowDataPacket } from "mysql2";
-import pool from "./config/db"; // ตรวจสอบว่าไฟล์ config/db.ts ตั้งค่าเชื่อมต่อ Aiven ถูกต้อง
+import pool from "./config/db"; // ตรวจสอบว่าไฟล์ config/db.ts ตั้งค่าเชื่อมต่อฐานข้อมูล (Local / TiDB Cloud) ถูกต้อง
 
 // Import Routes ทั้งหมด
 import authRoutes from "./routes/authRoutes";
@@ -51,10 +51,9 @@ app.use(
 app.use(express.json());
 app.use("/uploads", express.static("uploads")); // สำหรับดึงรูปภาพหรือไฟล์ที่อัปโหลด
 
-// ✅ 2. Health Check Endpoint (สำหรับตรวจสอบสถานะฐานข้อมูล Aiven)
+// ✅ 2. Health Check Endpoint (สำหรับตรวจสอบสถานะฐานข้อมูล)
 app.get("/api/health", async (_req, res) => {
   try {
-    // ทดสอบดึงข้อมูลจาก pool ที่เชื่อมต่อกับฐานข้อมูล hrms บน Aiven
     const [rows] = await pool.query<RowDataPacket[]>("SELECT 1 AS result");
     res.json({
       status: "online",
@@ -62,10 +61,17 @@ app.get("/api/health", async (_req, res) => {
       result: rows[0].result,
     });
   } catch (err: any) {
+    console.error("[HEALTH] DB check failed:", {
+      code: err?.code,
+      errno: err?.errno,
+      sqlState: err?.sqlState,
+      message: err?.message,
+    });
     res.status(500).json({
       status: "down",
       db: "error",
-      message: err.message,
+      code: err?.code,
+      message: err?.message,
     });
   }
 });

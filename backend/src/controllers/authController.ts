@@ -8,8 +8,8 @@ import userRepository from "../repository/userRepository";
 export const login = async (req: Request, res: Response) => {
   const { username, password } = req.body as { username?: string; password?: string };
 
-  // 🔍 LOG 1: เช็กค่าที่ frontend ส่งมา
-  console.log("LOGIN BODY:", { username, password });
+  // ไม่ log password เพื่อความปลอดภัย
+  console.log("[AUTH] login attempt:", { username });
 
   if (!username || !password) {
     return res.status(400).json({ ok: false, message: "username/password is required" });
@@ -95,8 +95,17 @@ export const login = async (req: Request, res: Response) => {
     );
 
     return res.json({ ok: true, user: userData, token });
-  } catch (err) {
-    console.error("login error:", err);
+  } catch (err: any) {
+    console.error("[AUTH] authController.login error:", {
+      username,
+      name: err?.name,
+      message: err?.message,
+      code: err?.code,
+      errno: err?.errno,
+      sqlState: err?.sqlState,
+      sqlMessage: err?.sqlMessage,
+      stack: err?.stack,
+    });
     return res.status(500).json({ ok: false, message: "Server error" });
   }
 };
