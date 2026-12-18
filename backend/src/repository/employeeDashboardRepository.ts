@@ -87,7 +87,7 @@ class EmployeeDashboardRepository {
     async getAnnouncements(userId: string) {
         // First get user department
         const [userRows] = await pool.query<RowDataPacket[]>('SELECT department_id FROM users WHERE id = ?', [userId]);
-        const deptId = userRows[0]?.department_id;
+        const deptId = userRows[0]?.department_id ?? null;
 
         // JOIN with users table to get first_name and last_name of the poster
         const sql = `

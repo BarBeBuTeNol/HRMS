@@ -70,6 +70,7 @@ import CalendarCHRO from "./assets/Component/calendar/calendar-chro/CalendarCHRO
 // =========================================
 //               COMMON COMPONENTS
 // =========================================
+import ProtectedRoute from "./assets/Component/common/ProtectedRoute";
 
 
 function App() {
@@ -83,79 +84,87 @@ function App() {
       {/* ========================================= */}
       {/*            EMPLOYEE ROUTES             */}
       {/* ========================================= */}
-      <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
-      <Route path="/employee/my-info" element={<MyInfoPage />} />
-      <Route path="/employee/request-leave" element={<RequestLeavePage />} />
-      <Route path="/employee/shift-requests" element={<ShiftRequestsPage />} />
-      <Route path="/employee/schedule" element={<MySchedulePage />} />
-      <Route path="/employee/notifications" element={<NotificationPage />} />
-      <Route path="/employee/mywork" element={<MyWork />} />
-      <Route path="/employee/calendar" element={<CalendarEmp />} />
+      <Route element={<ProtectedRoute allowedRoles={["Employee"]} />}>
+        <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
+        <Route path="/employee/my-info" element={<MyInfoPage />} />
+        <Route path="/employee/request-leave" element={<RequestLeavePage />} />
+        <Route path="/employee/shift-requests" element={<ShiftRequestsPage />} />
+        <Route path="/employee/schedule" element={<MySchedulePage />} />
+        <Route path="/employee/notifications" element={<NotificationPage />} />
+        <Route path="/employee/mywork" element={<MyWork />} />
+        <Route path="/employee/calendar" element={<CalendarEmp />} />
+      </Route>
       {/* ========================================= */}
       {/*              HEAD ROUTES               */}
       {/* ========================================= */}
-      <Route path="/head/dashboard" element={<HeadDashboard />} />
-      <Route path="/head/department-news" element={<DepartmentNewsHead />} />
-      <Route path="/head/profile" element={<HeadProfilePage />} />
-      <Route path="/head/employee-list" element={<EmployeeList />} />
-      <Route path="/head/request-leave" element={<RequestLeavePageHead />} />
-      <Route path="/head/leave-approvals" element={<LeaveApproval />} />
-      <Route path="/head/team-schedule" element={<HeadSchedulePage />} />
-      <Route path="/head/delegate-shift" element={<DelegateShiftPage />} />
-      <Route path="/head/delegate-shift/:id" element={<DelegateShiftPage />} />
-      <Route path="/head/leave-stats" element={<LeaveAnalytics />} />
-      <Route
-        path="/head/team-leave-history"
-        element={<HeadTeamLeaveHistory />}
-      />
-      <Route path="/head/task-assignment" element={<TaskAssignmentHead />} />
-      <Route path="/head/data-approvals" element={<DataApproval />} />
-      <Route path="/head/shift-replacements" element={<ShiftRequestHead />} />
-      <Route path="/head/team-performance" element={<TeamPerformanceHead />} />
-      <Route path="/head/create-project" element={<CreateProject />} />
-      <Route path="/head/calendar" element={<CalendarHead />} />
+      <Route element={<ProtectedRoute allowedRoles={["Head"]} />}>
+        <Route path="/head/dashboard" element={<HeadDashboard />} />
+        <Route path="/head/department-news" element={<DepartmentNewsHead />} />
+        <Route path="/head/profile" element={<HeadProfilePage />} />
+        <Route path="/head/employee-list" element={<EmployeeList />} />
+        <Route path="/head/request-leave" element={<RequestLeavePageHead />} />
+        <Route path="/head/leave-approvals" element={<LeaveApproval />} />
+        <Route path="/head/team-schedule" element={<HeadSchedulePage />} />
+        <Route path="/head/delegate-shift" element={<DelegateShiftPage />} />
+        <Route path="/head/delegate-shift/:id" element={<DelegateShiftPage />} />
+        <Route path="/head/leave-stats" element={<LeaveAnalytics />} />
+        <Route
+          path="/head/team-leave-history"
+          element={<HeadTeamLeaveHistory />}
+        />
+        <Route path="/head/task-assignment" element={<TaskAssignmentHead />} />
+        <Route path="/head/data-approvals" element={<DataApproval />} />
+        <Route path="/head/shift-replacements" element={<ShiftRequestHead />} />
+        <Route path="/head/team-performance" element={<TeamPerformanceHead />} />
+        <Route path="/head/create-project" element={<CreateProject />} />
+        <Route path="/head/calendar" element={<CalendarHead />} />
+      </Route>
       {/* ========================================= */}
       {/*               HR ROUTES                */}
       {/* ========================================= */}
-      <Route path="/hr/dashboard" element={<MainHR />} />
-      <Route path="/hr/add-user" element={<Add_user />} />
-      <Route path="/hr/add-emp-personal" element={<Add_emp_personal />} />
-      <Route
-        path="/hr/edit-emp-personal/:userId"
-        element={<Add_emp_personal />}
-      />
-      <Route path="/hr/add-emp-info" element={<Add_emp_info />} />
-      <Route path="/hr/edit-emp-info/:userId" element={<Add_emp_info />} />
-      <Route path="/hr/add-emp-education" element={<AddEmpEducation />} />
-      <Route
-        path="/hr/edit-emp-education/:userId"
-        element={<AddEmpEducation />}
-      />
-      <Route path="/hr/show-emp" element={<Show_emp />} />
-      <Route path="/hr/show-leave" element={<Show_leave />} />
-      <Route path="/hr/leave-statistics" element={<LeaveStaticPage />} />
-      <Route path="/hr/show-static-switch" element={<Show_static_switch />} />
-      <Route path="/hr/notifications" element={<NotificationHR />} />
-      <Route path="/hr/create-announcement" element={<CreateAnnouncement />} />
-      <Route path="/hr/announcements" element={<Announcements />} />
-      <Route path="/hr/leave-info" element={<Leave_info />} />
-      <Route path="/hr/add-department" element={<AddDepartment />} />
-      <Route path="/hr/calendar" element={<CalendarHR />} />
+      <Route element={<ProtectedRoute allowedRoles={["HR"]} />}>
+        <Route path="/hr/dashboard" element={<MainHR />} />
+        <Route path="/hr/add-user" element={<Add_user />} />
+        <Route path="/hr/add-emp-personal" element={<Add_emp_personal />} />
+        <Route
+          path="/hr/edit-emp-personal/:userId"
+          element={<Add_emp_personal />}
+        />
+        <Route path="/hr/add-emp-info" element={<Add_emp_info />} />
+        <Route path="/hr/edit-emp-info/:userId" element={<Add_emp_info />} />
+        <Route path="/hr/add-emp-education" element={<AddEmpEducation />} />
+        <Route
+          path="/hr/edit-emp-education/:userId"
+          element={<AddEmpEducation />}
+        />
+        <Route path="/hr/show-emp" element={<Show_emp />} />
+        <Route path="/hr/show-leave" element={<Show_leave />} />
+        <Route path="/hr/leave-statistics" element={<LeaveStaticPage />} />
+        <Route path="/hr/show-static-switch" element={<Show_static_switch />} />
+        <Route path="/hr/notifications" element={<NotificationHR />} />
+        <Route path="/hr/create-announcement" element={<CreateAnnouncement />} />
+        <Route path="/hr/announcements" element={<Announcements />} />
+        <Route path="/hr/leave-info" element={<Leave_info />} />
+        <Route path="/hr/add-department" element={<AddDepartment />} />
+        <Route path="/hr/calendar" element={<CalendarHR />} />
+      </Route>
       {/* ========================================= */}
       {/*              CHRO ROUTES               */}
       {/* ========================================= */}
-      <Route path="/chro/dashboard" element={<MainCHRO />} />
-      <Route path="/chro/decide" element={<DecideCHRO />} />
-      <Route path="/chro/direct-position" element={<DirectPosition />} />
-      <Route path="/chro/show-log" element={<ShowLog />} />
-      <Route path="/chro/announcements" element={<AnnouncementsCHRO />} />
-      <Route
-        path="/chro/employee-directory"
-        element={<EmployeeDirectoryCHRO />}
-      />
-      <Route path="/chro/edit-employee" element={<EditEmployeeCHRO />} />
-      <Route path="/chro/leave-request" element={<LeaveRequestCHRO />} />
-      <Route path="/chro/calendar" element={<CalendarCHRO />} />
+      <Route element={<ProtectedRoute allowedRoles={["CHRO", "Admin"]} />}>
+        <Route path="/chro/dashboard" element={<MainCHRO />} />
+        <Route path="/chro/decide" element={<DecideCHRO />} />
+        <Route path="/chro/direct-position" element={<DirectPosition />} />
+        <Route path="/chro/show-log" element={<ShowLog />} />
+        <Route path="/chro/announcements" element={<AnnouncementsCHRO />} />
+        <Route
+          path="/chro/employee-directory"
+          element={<EmployeeDirectoryCHRO />}
+        />
+        <Route path="/chro/edit-employee" element={<EditEmployeeCHRO />} />
+        <Route path="/chro/leave-request" element={<LeaveRequestCHRO />} />
+        <Route path="/chro/calendar" element={<CalendarCHRO />} />
+      </Route>
       {/* ========================================= */}
       {/*             COMMON ROUTES              */}
       {/* ========================================= */}

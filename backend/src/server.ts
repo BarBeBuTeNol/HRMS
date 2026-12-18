@@ -110,9 +110,31 @@ app.use("/api/change-requests", changeRequestRoutes);
 app.use("/api/calendar", calendarRoutes);
 app.use("/api/replacements", taskReplacementRoutes);
 
-// ✅ 5. Server Listening
+// ✅ 5. Ensure critical schema columns exist on startup (safe for TiDB Cloud & Local)
+async function ensureRequiredColumns() {
+  try {
+    const [cols] = await pool.query<RowDataPacket[]>(
+      "SHOW COLUMNS FROM user_detail LIKE 'profile_image_url'",
+    );
+    if (cols.length === 0) {
+      await pool.query(
+        "ALTER TABLE user_detail ADD COLUMN profile_image_url VARCHAR(255) DEFAULT NULL",
+      );
+      console.log("✅ Added missing column user_detail.profile_image_url");
+    }
+  } catch (err: any) {
+    console.error("[SCHEMA] ensureRequiredColumns warning:", {
+      code: err?.code,
+      sqlMessage: err?.sqlMessage,
+      message: err?.message,
+    });
+  }
+}
+
+// ✅ 6. Server Listening
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Backend running on port ${PORT}`);
   console.log(`🚀 Health Check: http://localhost:${PORT}/api/health`);
+  ensureRequiredColumns();
 });

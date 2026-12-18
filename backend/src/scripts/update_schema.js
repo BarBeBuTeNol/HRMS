@@ -160,6 +160,7 @@ const tables = {
         "emergency_contact_name VARCHAR(100)",
         "emergency_contact_phone VARCHAR(20)",
         "relation_to_emergency_contact VARCHAR(50)",
+        "profile_image_url VARCHAR(255) DEFAULT NULL",
         "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
         "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
     ],
@@ -194,7 +195,9 @@ const tables = {
         "status ENUM('Active','Inactive','Suspended') DEFAULT 'Active'",
         "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
         "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
-        "last_active_at TIMESTAMP"
+        "last_active_at TIMESTAMP",
+        "failed_login_attempts INT DEFAULT 0",
+        "locked_until DATETIME DEFAULT NULL"
     ],
     work_schedules: [
         "id INT AUTO_INCREMENT PRIMARY KEY",
