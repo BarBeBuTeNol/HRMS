@@ -36,6 +36,7 @@ frontend/dist/
 .env
 frontend/.env
 backend/.env
+.env.development
 
 # Ignore IDE/OS files
 .vscode/
